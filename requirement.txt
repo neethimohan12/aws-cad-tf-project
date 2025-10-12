@@ -1,0 +1,36 @@
+Project Requirement:
+1. It will be 2 Tier Application with Web and Database
+2. Deployment of a CustomVPC [vpc.tf]
+    #Create a VPC in ca-central-1 region with CIDR 10.40.0.0/16
+    #Create an IGW and attach the IGW to VPC
+    #Create a Route Table in the VPC
+    #Create a Route of 0.0.0.0/0 where GW will be IGW
+    #Create Subnet-1 in ca-central-1a, CIDR: 10.40.1.0/24
+    #Create Subnet-2 in ca-central-1a, CIDR: 10.40.2.0/24
+    #Create Subnet-3 in ca-central-1b, CIDR: 10.40.3.0/24
+    #Create Subnet-4 in ca-central-1b, CIDR: 10.40.4.0/24
+    #Modify Subnet-1 and Subnet-3 to Auto-Assign Public IP
+    #Add Subnet-1 and Subnet-3 to Public Route Table
+    #Create a Securitygroup: PublicEC2SG, Ports: 22, 80, CIDR: 0.0.0.0/0 - Done
+    #Create a Securitygroup: PublicALBSG, Ports: 80, 443 CIDR: 0.0.0.0/0
+    #Create a Securitygroup: RDSSG, Ports: 3306 CIDR: 0.0.0.0/0
+3. Deployment of an EC2 Instance [aws_instance]
+    # AMI-ID var
+    # instance-type var
+    # public_subnet
+    # PublicEC2SG
+4. Deployment of a Application Load Balancer [alb.tf]
+    # aws_lb
+    # aws_lb_target_group
+    # aws_lb_target_group_attachment where EC2-Instance-ID will be target
+    # aws_lb_listener
+5. Deployment of an RDS Instance [aws_db_instance] rds.tf
+    # DBInstanceID
+    # DBName
+    # DBEngine
+    # UserName
+    # Password
+    # DBPort
+    # Multi-AZ
+    # Use RDS-SG 
+    # Use RDS-DB-SubnetGroup [deploy resource aws_db_subnet_group]
